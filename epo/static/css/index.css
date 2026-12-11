@@ -729,6 +729,10 @@ code {
     width: 100%;
     justify-content: center;
   }
+
+  /* results tables fit the screen instead of scrolling */
+  .results-table { font-size: 0.8rem; }
+  .results-table th, .results-table td { padding: 0.3em 0.45em; }
 }
 
 /* Tablet Responsive */
@@ -946,6 +950,12 @@ a:focus {
 
 .pub-icon-link:hover .pub-icon-label {
   color: var(--primary-color);
+}
+
+@media screen and (max-width: 480px) { /* phones: the five link icons on one line */
+  .publication-links { flex-wrap: nowrap; }
+  .pub-icon-link { margin: 0.5rem 0.3rem; }
+  .pub-icon-circle { width: 42px; height: 42px; font-size: 1.15rem; }
 }
 
 /* GIF progress bar */
