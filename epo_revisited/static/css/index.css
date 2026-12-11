@@ -1116,6 +1116,8 @@ a:focus {
   color: #fff;
 }
 
+.sv-frame { position: relative; } /* holds the stats and camera boxes, over the stage (desktop) or below it */
+
 .sv-stage {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1282,8 +1284,19 @@ a:focus {
 .sv-loading[hidden] { display: none; }
 
 @media (max-width: 768px) {
-  .sv-stage { aspect-ratio: 4 / 3; }
-  .sv-stats { font-size: 11px; padding: 6px 9px; bottom: 50px; } /* above the camera boxes */
+  .sv-stage { aspect-ratio: 4 / 3; border-radius: var(--border-radius) var(--border-radius) 0 0; }
+  /* phones: the stats and camera boxes in a dark bar under the stage instead of over the cloud */
+  .sv-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 12px 12px;
+    background: #0e0f12;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+  }
+  .sv-stats, .sv-toggles { position: static; max-width: none; padding: 0; background: none; }
+  .sv-stats { font-size: 11px; }
+  .sv-toggles { align-self: flex-start; gap: 4px 14px; }
 }
 
 /* Animated method figure, styled like the promo video: a dark stage, pieces on a 1000 x 300 grid, text in cqw so

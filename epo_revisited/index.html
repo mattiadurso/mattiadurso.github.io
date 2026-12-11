@@ -89,6 +89,11 @@
     .hero.teaser .hero-body { padding-top: 0; }
     .publication-title { margin-bottom: 1rem !important; }
     .publication-authors + .publication-authors { margin-bottom: 0.5rem; } /* affiliations: same gap above the icons as below */
+    @media (max-width: 480px) { /* phones: the four icons on one line */
+      .publication-links { flex-wrap: nowrap; }
+      .pub-icon-link { width: 4.6rem; margin: 0.5rem 0.1rem; }
+      .pub-icon-circle { width: 42px; height: 42px; font-size: 1.15rem; }
+    }
   </style>
 
   <!-- Structured Data for Academic Papers -->
@@ -242,19 +247,24 @@
           <button class="sv-tab" role="tab" data-scene="barn" aria-selected="false">Barn</button>
           <button class="sv-tab" role="tab" data-scene="heads" aria-selected="false">Heads</button>
         </div>
-        <div class="sv-stage">
-          <canvas aria-label="Interactive 3D reconstruction"></canvas>
-          <div class="sv-split" hidden>
-            <div class="sv-split-handle">&#8646;</div>
+        <!-- the stats and camera boxes lie over the stage's bottom corners on desktop, in a bar below it on phones -->
+        <div class="sv-frame">
+          <div class="sv-stage">
+            <canvas aria-label="Interactive 3D reconstruction"></canvas>
+            <div class="sv-split" hidden>
+              <div class="sv-split-handle">&#8646;</div>
+            </div>
+            <span class="sv-split-label sv-split-left">Edges</span><span class="sv-split-label sv-split-right">Depth</span>
+            <div class="sv-loading">Loading&hellip;</div>
           </div>
-          <span class="sv-split-label sv-split-left">Edges</span><span class="sv-split-label sv-split-right">Depth</span>
-          <div class="sv-toggles" hidden>
-            <label class="sv-cam-init"><input type="checkbox" data-layer="init" checked> VGGT-&Omega;</label>
-            <label class="sv-cam-ours"><input type="checkbox" data-layer="ours" checked> Ours</label>
-            <label class="sv-cam-gt"><input type="checkbox" data-layer="gt" checked> GT</label>
+          <div class="sv-bar">
+            <div class="sv-stats"></div>
+            <div class="sv-toggles" hidden>
+              <label class="sv-cam-init"><input type="checkbox" data-layer="init" checked> VGGT-&Omega;</label>
+              <label class="sv-cam-ours"><input type="checkbox" data-layer="ours" checked> Ours</label>
+              <label class="sv-cam-gt"><input type="checkbox" data-layer="gt" checked> GT</label>
+            </div>
           </div>
-          <div class="sv-stats"></div>
-          <div class="sv-loading">Loading&hellip;</div>
         </div>
         <figcaption>
           Edge-based refinement of 3D foundation model reconstructions, from unordered photo collections and from video.
@@ -829,14 +839,14 @@
   const root = document.getElementById('scene-viewer');
   const stage = root.querySelector('.sv-stage');
   const canvas = stage.querySelector('canvas');
-  const statsBox = stage.querySelector('.sv-stats');
+  const statsBox = root.querySelector('.sv-stats');
   const loadingBox = stage.querySelector('.sv-loading');
   const tabs = [...root.querySelectorAll('.sv-tab')];
   const boxes = [...root.querySelectorAll('.sv-toggles input')];
   const CAMS = [['init', 0xeb3c3c], ['gt', 0x5ac85a], ['ours', 0x4696eb]]; // drawn in this order, ours on top
   const DENSE_K = 0.004, EDGE_K = 0.0025; // point size in world units, as a fraction of the scene radius
   const cache = {};
-  const toggles = stage.querySelector('.sv-toggles');
+  const toggles = root.querySelector('.sv-toggles');
   let THREE, OrbitControls, Line2, LineGeometry, LineMaterial, renderer, scene, camera, controls, current = null, wanted = null, ready = null;
   let visible = false, raf = 0;
 
