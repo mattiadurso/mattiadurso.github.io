@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Edge-based Pose Optimization for 3D Foundation Models Revisited - D'Urso et al.">
+  <meta name="description" content="Addressing ambiguity, discretization, and conditioning in edge alignment closes the gap to feature-based SfM at up to 16x lower runtime, serving offline, online, and relocalization tasks.">
+  <meta name="keywords" content="3D Reconstruction, Edge Alignment, Structure-from-Motion, 3D Foundation Models, Levenberg-Marquardt, Visual SLAM, Visual Relocalization">
+  <meta name="author" content="Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario, Linfei Pan, Daniel Barath, Marc Pollefeys, Friedrich Fraundorfer">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Institute for Visual Computing, Graz University of Technology">
+  <meta property="og:title" content="Edge-based Pose Optimization for 3D Foundation Models Revisited">
+  <meta property="og:description" content="Edge alignment without keypoint matching or tracks reaches classical SfM precision at up to 16x lower runtime, serving offline, online, and relocalization tasks.">
+  <meta property="og:url" content="https://mattiadurso.com/epo_revisited">
+  <meta property="og:image" content="https://mattiadurso.com/epo_revisited/static/images/teaser.jpg">
+  <meta property="og:image:alt" content="One back-end for three tasks: Online reconstruction, Offline reconstruction, Visual Relocalization">
+  <meta property="article:author" content="Mattia D'Urso">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="3D Reconstruction">
+  <meta property="article:tag" content="Structure-from-Motion">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edge-based Pose Optimization for 3D Foundation Models Revisited">
+  <meta name="twitter:description" content="Edge alignment without keypoint matching or tracks reaches classical SfM precision at up to 16x lower runtime, serving offline, online, and relocalization tasks.">
+  <meta name="twitter:image" content="https://mattiadurso.com/epo_revisited/static/images/teaser.jpg">
+  <meta name="twitter:image:alt" content="One back-end for three tasks: Online reconstruction, Offline reconstruction, Visual Relocalization">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Edge-based Pose Optimization for 3D Foundation Models Revisited">
+  <meta name="citation_author" content="D'Urso, Mattia">
+  <meta name="citation_author" content="Monchieri, Leonardo">
+  <meta name="citation_author" content="Di Sario, Francesco">
+  <meta name="citation_author" content="Pan, Linfei">
+  <meta name="citation_author" content="Barath, Daniel">
+  <meta name="citation_author" content="Pollefeys, Marc">
+  <meta name="citation_author" content="Fraundorfer, Friedrich">
+  <meta name="citation_pdf_url" content="https://mattiadurso.com/epo_revisited/main.pdf">
+  <!--
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">
+  -->
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#b45309">
+  <meta name="msapplication-TileColor" content="#b45309">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>EPO Revisited - D'Urso et al.</title>
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    .pub-icon-link { width: 5.75rem; margin: 0.5rem 0.25rem; }
+    .pub-icon-label { white-space: nowrap; }
+    .hero:first-of-type .hero-body { padding-bottom: 1.5rem; }
+    .hero.teaser .hero-body { padding-top: 0.5rem; }
+  </style>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Edge-based Pose Optimization for 3D Foundation Models Revisited",
+    "description": "Addressing ambiguity, discretization, and conditioning in edge alignment closes the gap to feature-based SfM at up to 16x lower runtime, serving offline, online, and relocalization tasks.",
+    "author": [
+      { "@type": "Person", "name": "Mattia D'Urso", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } },
+      { "@type": "Person", "name": "Leonardo Monchieri", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } },
+      { "@type": "Person", "name": "Francesco Di Sario", "affiliation": { "@type": "Organization", "name": "University of Turin" } },
+      { "@type": "Person", "name": "Linfei Pan", "affiliation": { "@type": "Organization", "name": "ETH Zürich" } },
+      { "@type": "Person", "name": "Daniel Barath", "affiliation": { "@type": "Organization", "name": "ETH Zürich" } },
+      { "@type": "Person", "name": "Marc Pollefeys", "affiliation": { "@type": "Organization", "name": "ETH Zürich" } },
+      { "@type": "Person", "name": "Friedrich Fraundorfer", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } }
+    ],
+    "datePublished": "2026-12-01",
+    "url": "https://mattiadurso.com/epo_revisited",
+    "image": "https://mattiadurso.com/epo_revisited/static/images/teaser.jpg",
+    "keywords": ["3D Reconstruction", "Edge Alignment", "Structure-from-Motion", "3D Foundation Models", "Visual SLAM", "Visual Relocalization"],
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><b>E</b>dge-based <b>P</b>ose <b>O</b>ptimization <br> for 3D Foundation Models Revisited</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://mattiadurso.com/" target="_blank">Mattia D'Urso</a><sup>1</sup>
+              </span>
+              <span class="author-block">
+                <a href="https://leonardomonchieri.github.io/" target="_blank">Leonardo Monchieri</a><sup>1</sup>
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=wjOMl_8AAAAJ&hl=it" target="_blank">Francesco Di Sario</a><sup>3</sup>
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=X65yF9oAAAAJ&hl=en" target="_blank">Linfei Pan</a><sup>2</sup>
+              </span>
+              <br>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=U9-D8DYAAAAJ&hl=en" target="_blank">Daniel Barath</a><sup>2</sup>
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=YYH0BjEAAAAJ&hl=en" target="_blank">Marc Pollefeys</a><sup>2,4</sup>
+              </span>
+              <span class="author-block">
+                <a href="https://ivc.tugraz.at/people/friedrich-fraundorfer/" target="_blank">Friedrich Fraundorfer</a><sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Graz University of Technology &nbsp;&nbsp; <sup>2</sup>ETH Z&uuml;rich &nbsp;&nbsp; <sup>3</sup>University of Turin &nbsp;&nbsp; <sup>4</sup>Microsoft<!-- <br>CVPR 2027 --></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <a href="main.pdf" target="_blank" class="pub-icon-link" title="Paper PDF">
+                  <span class="pub-icon-circle"><i class="fas fa-file-pdf"></i></span>
+                  <span class="pub-icon-label">Paper</span>
+                </a>
+                <!--
+                <a href="../epo/" class="pub-icon-link" title="Original EPO (ECCV 2026)">
+                  <span class="pub-icon-circle"><i class="fas fa-history"></i></span>
+                  <span class="pub-icon-label">EPO (ECCV &rsquo;26)</span>
+                </a>
+                -->
+                <a href="https://github.com/mattiadurso/EPO" target="_blank" class="pub-icon-link" title="Code">
+                  <span class="pub-icon-circle"><i class="fab fa-github"></i></span>
+                  <span class="pub-icon-label">Code</span>
+                </a>
+                <!--
+                <a href="../epo_studio/" class="pub-icon-link" title="EPO Studio">
+                  <span class="pub-icon-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" overflow="visible" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="studio-ramp" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#38bdf8"/>
+                          <stop offset="35%" stop-color="#4ade80"/>
+                          <stop offset="70%" stop-color="#facc15"/>
+                          <stop offset="100%" stop-color="#f87171"/>
+                        </linearGradient>
+                        <clipPath id="studio-left">
+                          <polygon points="0,0 24,0 0,24"/>
+                        </clipPath>
+                        <clipPath id="studio-right">
+                          <polygon points="24,0 24,24 0,24"/>
+                        </clipPath>
+                      </defs>
+                      <g clip-path="url(#studio-left)">
+                        <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="url(#studio-ramp)" fill-opacity="0.2" stroke="url(#studio-ramp)" stroke-width="1.9"/>
+                      </g>
+                      <g clip-path="url(#studio-right)">
+                        <rect x="2.5" y="3.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                      </g>
+                      <line x1="32.36" y1="-8.36" x2="-8.36" y2="32.36" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" opacity="0.9"/>
+                      <path d="M9 20 H15 M12 16.5 V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="pub-icon-label">EPO Studio</span>
+                </a>
+                -->
+                <a href="https://huggingface.co/datasets/mattia-durso/TerraSky3D" target="_blank" class="pub-icon-link" title="TerraSky3D Dataset">
+                  <span class="pub-icon-circle"><i class="fas fa-database"></i></span>
+                  <span class="pub-icon-label">TerraSky3D</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Teaser -->
+<section class="hero teaser is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div class="figure-stack">
+        <figure class="figure">
+          <img src="static/images/teaser.jpg" alt="One back-end for three tasks on Graz Town Hall (TerraSky3D): online reconstruction, offline reconstruction, and visual relocalization" loading="eager"/>
+          <figcaption>
+            <b>One back-end for three tasks.</b> Our method refines the cameras and depth predicted by a frozen 3DFM by aligning edge maps.
+            The same solver serves <span style="color:#2563eb; font-weight:600;">online reconstruction</span> from a monocular video stream,
+            <span style="color:#16a34a; font-weight:600;">offline reconstruction</span> from an unordered image collection, and
+            <span style="color:#d97706; font-weight:600;">visual relocalization</span> of query images against map images with known cameras.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser -->
+
+<!-- TL;DR -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">TL;DR</h2>
+    <div class="content has-text-justified" style="max-width: 720px; margin: 0 auto;">
+      <p>
+        Previous edge-based pose optimization (EPO) avoided keypoint matching but trailed classical SfM below 1&deg; and returned semi-sparse depth.
+        We revisit EPO by fixing edge ambiguity, discretization, and conditioning, showing that trackless edge alignment matches or beats <b>COLMAP+LoMa</b> at up to <b>16&times; lower runtime</b> and now returns dense depth too, being effectively transparent to the 3DFM output &mdash;
+        the same optimizer powers <b>offline</b> and <b>online reconstruction</b> and <b>visual relocalization</b>.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- End TL;DR -->
+
+<!-- Contributions -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Contributions</h2>
+    <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto;">
+      <ul>
+        <li><b>Classical SfM precision without tracks:</b> We address the ambiguity, discretization, and conditioning of edge alignment and reach the precision of feature-based SfM (COLMAP+LoMa) at up to <b>16&times; lower runtime</b>, lifting VGGT-&Omega; on ETH3D from 23.1 to <b>87.4</b> AUC@1&deg;.</li>
+        <li><b>A single back-end for three tasks:</b> The same edge-alignment residuals and Levenberg&ndash;Marquardt solver drive <b>offline reconstruction</b>, <b>online reconstruction</b>, and <b>visual relocalization</b>.</li>
+        <li><b>Comprehensive evaluation:</b> Benchmarked across <b>17 datasets</b> and <b>6 3D Foundation Models</b> (VGGT-&Omega;, &pi;<sup>3</sup>X, DA3-Giant, D&eacute;j&agrave; View, Solv3R, LoopMap), lifting all six to over <b>80 AUC@1&deg;</b> averaged over ETH3D and DTU, and achieving state-of-the-art online ATE and relocalization recall.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- End contributions -->
+
+<!-- Method -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">How It Works</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.5rem;">
+        <p>
+          After a 100-step EPO warm start to bring cameras close to the solution, we switch to explicit per-camera parameters (poses on <i>SO</i>(3)&times;&Ropf;<sup>3</sup>, focal length, radial distortion, principal point) and per-edge depth scales eliminated via <b>Schur complement</b> in a <b>Levenberg&ndash;Marquardt (LM)</b> solver.
+          A <b>coarse stage</b> (512&nbsp;px) first aligns edges via Distance Transform Fields (DTFs) and then <b>oriented fields</b> (8 gradient-direction bins + mutual check) to resolve edge ambiguity.
+          A <b>fine stage</b> (1024&nbsp;px) eliminates discretization error using signed <b>sub-pixel tangent residuals</b>, cross-correlated <b>photometric shifts</b>, and threshold annealing, followed by an optional <b>featuremetric stage</b> (VGG-16) and a smooth <b>field refit</b> that propagates edge depth corrections to the full dense depth map.
+        </p>
+      </div>
+      <div class="figure-stack">
+        <figure class="figure">
+          <img src="static/images/method.jpg" alt="Edge alignment before and after our refinement on ETH3D exhibition hall" loading="lazy"/>
+          <figcaption>
+            Qualitative example on ETH3D <i>exhibition hall</i>. Left: two input views. Middle: edges of each image reprojected onto the other with initial VGGT-&Omega; poses (top) and after our refinement (bottom). Right: refined 3D edge points and refitted dense depth.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End method -->
+
+<!-- Offline Reconstruction -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Offline Reconstruction: Pose Accuracy &amp; Runtime</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.5rem;">
+        <p>
+          On ETH3D and DTU, our edge alignment matches the strongest feature-based baselines at roughly a tenth of their runtime.
+          Across the five remaining pose benchmarks (TerraSky3D, ScanNet++, Mip-NeRF&nbsp;360, Tanks and Temples, and 7-Scenes), it matches or exceeds <b>COLMAP+LoMa</b> in its default settings while running up to <b>16&times; faster</b> end-to-end (including 3DFM inference) on a single RTX&nbsp;4090.
+        </p>
+      </div>
+
+      <div class="content" style="max-width: 920px; margin: 0 auto;">
+        <div class="chart-grid-2">
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">Pose Accuracy (AUC@1&deg; / AUC@3&deg;) &uarr;</p>
+            <canvas id="chart-offline-auc"></canvas>
+          </div>
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">End-to-End Runtime (s) &darr;</p>
+            <canvas id="chart-offline-time"></canvas>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem 1.1rem; margin:.6rem 0 .55rem; font-family:Inter,sans-serif; font-size:11px; color:#374151;">
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#94a3b8;"></span>VGGT-&Omega;</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#93c5fd;"></span>+ EPO</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#2563eb;"></span>+ Ours</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#1e3a8a;"></span>+ Ours+feat</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#fbbf24;"></span>+ GGPT<sup>&ddagger;</sup></span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#10b981;"></span>COLMAP+LoMa</span>
+        </div>
+        <p class="has-text-centered is-size-7">
+          <sup>&ddagger;</sup> GGPT runs on an NVIDIA H200 (141&nbsp;GB) due to OOM on 24&nbsp;GB; all others run on an RTX&nbsp;4090.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Offline Reconstruction -->
+
+<!-- Generalization across 3DFMs -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Generalization Across 3D Foundation Models</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.5rem;">
+        <p>
+          Applied unchanged to six distinct 3D Foundation Models &mdash; <a href="https://arxiv.org/abs/2605.15195" target="_blank" class="presentation-link">VGGT-&Omega;</a>, <a href="https://arxiv.org/abs/2507.13347" target="_blank" class="presentation-link">&pi;<sup>3</sup>X</a>, <a href="https://arxiv.org/abs/2511.10647" target="_blank" class="presentation-link">DA3-Giant</a>, <a href="https://arxiv.org/abs/2605.30215" target="_blank" class="presentation-link">D&eacute;j&agrave; View</a>, <a href="https://arxiv.org/abs/2611.02857" target="_blank" class="presentation-link">Solv3R</a>, and <a href="https://facebookresearch.github.io/loopmap/" target="_blank" class="presentation-link">LoopMap</a> &mdash; our refinement lifts every model to over <b>80 AUC@1&deg;</b> averaged over ETH3D and DTU (from below 25, or from 69.4 for LoopMap), and boosts the mean across the five remaining datasets from 58.6 to <b>83.7 AUC@3&deg;</b>.
+        </p>
+      </div>
+
+      <div class="content" style="max-width: 860px; margin: 0 auto;">
+        <div class="chart-grid-2">
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; color:#374151;">ETH3D &amp; DTU (AUC@1&deg; &uarr;)</p>
+            <canvas id="chart-gen-eth-dtu"></canvas>
+          </div>
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; color:#374151;">Other Five Benchmarks (AUC@3&deg; &uarr;)</p>
+            <canvas id="chart-gen-other5"></canvas>
+          </div>
+        </div>
+        <p class="has-text-centered is-size-7" style="margin-top: .5rem;">
+          Mean pose AUC before (light) and after our edge alignment (dark) across 6 3DFMs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Generalization -->
+
+<!-- Novel View Synthesis -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Downstream Novel View Synthesis</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.25rem;">
+        <p>
+          Feeding the estimated cameras into feed-forward <a href="https://github.com/cvg/resplat" target="_blank" class="presentation-link">ReSplat</a> (15 held-out views out of 150, 256&times;384), renders from our poses match or outperform every baseline, including COLMAP+LoMa and GGPT.
+        </p>
+      </div>
+
+      <div class="content" style="max-width: 920px; margin: 0 auto;">
+        <div class="chart-grid-2">
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">PSNR (dB) &uarr;</p>
+            <canvas id="chart-nvs-psnr"></canvas>
+          </div>
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">LPIPS &darr;</p>
+            <canvas id="chart-nvs-lpips"></canvas>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem 1.1rem; margin:.6rem 0 .55rem; font-family:Inter,sans-serif; font-size:11px; color:#374151;">
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#94a3b8;"></span>VGGT-&Omega;</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#93c5fd;"></span>+ EPO</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#2563eb;"></span>+ Ours</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#1e3a8a;"></span>+ Ours+feat</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#10b981;"></span>COLMAP+LoMa</span>
+        </div>
+        <p class="has-text-centered is-size-7">
+          Feed-forward ReSplat NVS quality from each method&rsquo;s cameras (same images and ReSplat model).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End NVS -->
+
+<!-- Online Reconstruction & Visual Relocalization -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Online Reconstruction &amp; Visual Relocalization</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.5rem;">
+        <p>
+          <b>Online Reconstruction:</b> Following VGGT-SLAM&rsquo;s keyframe test and overlapping 16-frame windows, we apply our refinement after every window and every appearance/geometry-verified loop closure (Sim(3) pose graph). Across 8 indoor and outdoor SLAM benchmarks, our pipeline achieves the <b>lowest trajectory error (ATE) on 6 of 8 datasets</b> and runs 20&ndash;34% faster on a consumer RTX&nbsp;5090 than on an H100.
+        </p>
+      </div>
+
+      <div class="content" style="max-width: 920px; margin: 0 auto 2.5rem;">
+        <div class="chart-grid-2">
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">Indoor ATE RMSE (cm) &darr;</p>
+            <canvas id="chart-online-indoor"></canvas>
+          </div>
+          <div>
+            <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">Outdoor ATE RMSE (m) &darr;</p>
+            <canvas id="chart-online-outdoor"></canvas>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem 1.1rem; margin:.6rem 0 .55rem; font-family:Inter,sans-serif; font-size:11px; color:#374151;">
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#cbd5e1;"></span>MASt3R-SLAM</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#93c5fd;"></span>VGGT-SLAM 2.0 (VGGT-&Omega;)</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#fbbf24;"></span>AMB3R-SLAM</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#94a3b8;"></span>VGGT-&Omega;<sup>&dagger;</sup> (no ref.)</span>
+          <span style="display:inline-flex; align-items:center; gap:.35rem;"><span style="width:12px; height:12px; border-radius:2px; background:#2563eb;"></span>+ Ours</span>
+        </div>
+        <p class="has-text-centered is-size-7">
+          Online keyframe ATE RMSE (lower is better) across 5 indoor (cm) and 3 outdoor (m) datasets on H100. KITTI<sup>&sect;</sup> uses ground-truth scale per window/submap (MASt3R-SLAM does not support input scale).
+        </p>
+      </div>
+
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.25rem;">
+        <p>
+          <b>Visual Relocalization:</b> Given posed map images and a query with known intrinsics, we retrieve 20 map images via MegaLoc, run the 3DFM, align into the map frame via RANSAC Sim(3), and refine only the query pose and depth against the fixed map. With no keypoint matching or per-scene training, our method sets the best recall on <b>7-Scenes</b>, <b>Indoor-6</b>, and <b>LaMAR</b>, and is within 0.2 points of HLoc+LightGlue on Cambridge Landmarks.
+        </p>
+      </div>
+
+      <div class="content" style="max-width: 860px; margin: 0 auto;">
+        <p class="has-text-centered is-size-7" style="font-weight:600; margin-bottom:.4rem; letter-spacing:.03em; text-transform:uppercase; color:#64748b;">Visual Relocalization Recall (%) &uarr;</p>
+        <canvas id="chart-reloc"></canvas>
+        <p class="has-text-centered is-size-7" style="margin-top:.5rem;">
+          Recall of queries within 5&nbsp;cm/5&deg; (7-Scenes, Indoor-6), 50&nbsp;cm/5&deg; (Cambridge), and 1&nbsp;m/5&deg; (LaMAR).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Online & Reloc -->
+
+<!-- Qualitative Results -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+      <div class="content has-text-justified" style="max-width: 860px; margin: 0 auto 1.5rem;">
+        <p>
+          Interactive 3D reconstructions from our graphical interface (edges and refitted dense depth), comparing <span style="color:#BA2722; font-weight:600;">VGGT-&Omega;</span>, <span style="color:#2563eb; font-weight:600;">Ours</span>, and <span style="color:#307D49; font-weight:600;">ground truth</span>.
+        </p>
+      </div>
+      <div class="figure-stack">
+        <figure class="figure">
+          <img src="static/images/townhall.jpg" data-gif="static/images/townhall.gif" alt="Graz Town Hall offline reconstruction in the graphical interface" style="aspect-ratio: 960 / 572;" loading="eager"/>
+          <figcaption>
+            <b>Offline Reconstruction &mdash; Graz Town Hall (TerraSky3D):</b> 150 unordered images, showing edge points and refitted dense depth with <span style="color:#BA2722; font-weight:600;">VGGT-&Omega;</span> (red), <span style="color:#2563eb; font-weight:600;">Ours</span> (blue), and <span style="color:#307D49; font-weight:600;">ground truth</span> (green) cameras.
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="static/images/flat.jpg" data-gif="static/images/flat.gif" alt="Apartment online reconstruction from a monocular video in the graphical interface" style="aspect-ratio: 960 / 572;" loading="eager"/>
+          <figcaption>
+            <b>Online Reconstruction &mdash; Apartment:</b> Reconstructed online from a monocular video stream (424 frames), showing refined edge points (left) and refitted dense depth (right).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Qualitative Results -->
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@misc{durso2027revisited,
+  title     = {Edge-based Pose Optimization for 3D Foundation Models Revisited},
+  author    = {D'Urso, Mattia and Monchieri, Leonardo and Di Sario, Francesco and Pan, Linfei and Barath, Daniel and Pollefeys, Marc and Fraundorfer, Friedrich},
+<!--  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+-->  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+<!-- End BibTeX -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p class="is-size-7" style="color:var(--text-light);">
+            Graz University of Technology &nbsp;&middot;&nbsp; ETH Z&uuml;rich &nbsp;&middot;&nbsp; 2026
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </main>
+
+  <script src="static/js/chart.umd.min.js"></script>
+  <script>
+  Chart.defaults.font.family = 'Inter, sans-serif';
+
+  var TICK    = { font: { size: 11 }, color: '#4b5563' };
+  var YGRID   = { color: '#f1f5f9' };
+  var TOOLTIP_1D = { callbacks: { label: function(c) { var v = c.parsed.y; return c.dataset.label + ': ' + (v == null ? '—' : v.toFixed(1)); } } };
+
+  // Vertical dashed separator between the last model (LoopMap, index 5) and Mean (index 6)
+  var meanSeparator = {
+    id: 'meanSeparator',
+    afterDatasetsDraw: function(chart) {
+      var area = chart.chartArea;
+      var x = chart.scales.x.getPixelForValue(5.5);
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(55, 65, 81, 0.6)';
+      ctx.moveTo(x, area.top);
+      ctx.lineTo(x, area.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+  };
+
+  // Draw numeric score labels on top of the Mean bars (last index)
+  var meanBarLabels = {
+    id: 'meanBarLabels',
+    afterDatasetsDraw: function(chart) {
+      var ctx = chart.ctx;
+      chart.data.datasets.forEach(function(dataset, di) {
+        var meta = chart.getDatasetMeta(di);
+        if (!meta.visible || !meta.data.length) return;
+        var lastIdx = meta.data.length - 1;
+        var bar = meta.data[lastIdx];
+        var val = dataset.data[lastIdx];
+        if (val == null) return;
+        ctx.save();
+        ctx.font = (di === chart.data.datasets.length - 1 ? 'bold ' : '') + '10px Inter, sans-serif';
+        ctx.fillStyle = '#374151';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(val.toFixed(1), bar.x, bar.y - 3);
+        ctx.restore();
+      });
+    }
+  };
+
+  function buildSquashedBarChart(el, labels, series, split, factor, origTicks, maxOrig) {
+    function mapY(v) { return v == null ? null : (v <= split ? v : split + (v - split) * factor); }
+    return new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: series.map(function(s) {
+          return { label: s.label, data: s.data.map(mapY), rawData: s.data, backgroundColor: s.color, borderRadius: 3 };
+        })
+      },
+      options: {
+        responsive: true, maintainAspectRatio: true, aspectRatio: 1.5,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) {
+                var raw = c.dataset.rawData[c.dataIndex];
+                return c.dataset.label + ': ' + (raw == null ? '—' : raw.toFixed(2));
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: TICK },
+          y: {
+            min: 0, max: mapY(maxOrig),
+            grid: YGRID, border: { display: false },
+            afterBuildTicks: function(axis) {
+              axis.ticks = origTicks.map(function(v) { return { value: mapY(v), label: String(v) }; });
+            },
+            ticks: {
+              font: { size: 11 }, color: '#4b5563',
+              callback: function(val, idx, ticks) { return ticks[idx] && ticks[idx].label ? ticks[idx].label : ''; }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  var chartFactories = {
+    'chart-offline-auc': function(el) {
+      var labels = ['ETH3D (@1°)', 'DTU (@1°)', 'TerraSky3D (@3°)', 'ScanNet++ (@3°)', 'Mip-NeRF (@3°)', 'T&T (@3°)', '7-Scenes (@3°)'];
+      var series = [
+        { label: 'VGGT-Ω',     color: '#94a3b8', data: [23.1, 21.2, 55.5, 57.6, 74.7, 70.8, 43.3] },
+        { label: '+ EPO',      color: '#93c5fd', data: [47.5, 49.1, 78.3, 78.9, 90.3, 82.2, 62.7] },
+        { label: '+ Ours',     color: '#2563eb', data: [86.4, 84.1, 91.2, 87.0, 95.3, 92.6, 65.6] },
+        { label: '+ Ours+feat',color: '#1e3a8a', data: [87.4, 85.0, 91.3, 86.9, 95.5, 92.3, 66.7] },
+        { label: '+ GGPT‡',    color: '#fbbf24', data: [86.9, 84.2, 84.6, 61.5, 94.9, 59.3, 44.3] },
+        { label: 'COLMAP+LoMa',color: '#10b981', data: [84.7, 83.8, 89.9, 87.0, 95.0, 88.7, 62.6] }
+      ];
+      return new Chart(el, {
+        type: 'bar',
+        data: { labels: labels, datasets: series.map(function(s) { return { label: s.label, data: s.data, backgroundColor: s.color, borderRadius: 3 }; }) },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.5,
+          plugins: { legend: { display: false }, tooltip: TOOLTIP_1D },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#4b5563' } },
+            y: { min: 20, max: 100, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-offline-time': function(el) {
+      var labels = ['ETH3D / DTU', 'Other 5 Benchmarks'];
+      var series = [
+        { label: 'VGGT-Ω',     color: '#94a3b8', data: [2, 7] },
+        { label: '+ EPO',      color: '#93c5fd', data: [4, 10] },
+        { label: '+ Ours',     color: '#2563eb', data: [5, 20] },
+        { label: '+ Ours+feat',color: '#1e3a8a', data: [8, 32] },
+        { label: '+ GGPT‡',    color: '#fbbf24', data: [72, 392] },
+        { label: 'COLMAP+LoMa',color: '#10b981', data: [48, 332] }
+      ];
+      return new Chart(el, {
+        type: 'bar',
+        data: { labels: labels, datasets: series.map(function(s) { return { label: s.label, data: s.data, backgroundColor: s.color, borderRadius: 3 }; }) },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.5,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 0, max: 420, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-gen-eth-dtu': function(el) {
+      return new Chart(el, {
+        type: 'bar',
+        plugins: [meanSeparator, meanBarLabels],
+        data: {
+          labels: ['VGGT-Ω', 'π³X', 'DA3-Giant', 'Déjà View', 'Solv3R', 'LoopMap', 'Mean'],
+          datasets: [
+            { label: 'Raw 3DFM', data: [22.2, 16.6, 21.3, 20.8, 24.4, 69.4, 29.1], backgroundColor: '#bfdbfe', borderRadius: 3 },
+            { label: '+ Ours',   data: [85.3, 82.9, 80.2, 81.9, 83.9, 86.2, 83.4], backgroundColor: '#1d4ed8', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.6,
+          layout: { padding: { top: 14 } },
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, color: '#374151' } }, tooltip: TOOLTIP_1D },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 0, max: 100, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-gen-other5': function(el) {
+      return new Chart(el, {
+        type: 'bar',
+        plugins: [meanSeparator, meanBarLabels],
+        data: {
+          labels: ['VGGT-Ω', 'π³X', 'DA3-Giant', 'Déjà View', 'Solv3R', 'LoopMap', 'Mean'],
+          datasets: [
+            { label: 'Raw 3DFM', data: [60.4, 49.5, 57.7, 51.3, 54.7, 77.7, 58.6], backgroundColor: '#fde68a', borderRadius: 3 },
+            { label: '+ Ours',   data: [86.3, 83.4, 81.9, 81.7, 82.4, 86.6, 83.7], backgroundColor: '#b45309', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.6,
+          layout: { padding: { top: 14 } },
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, color: '#374151' } }, tooltip: TOOLTIP_1D },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 0, max: 100, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-nvs-psnr': function(el) {
+      var labels = ['Mip-NeRF 360', 'T&T', '7-Scenes'];
+      var series = [
+        { label: 'VGGT-Ω',     color: '#94a3b8', data: [24.16, 20.01, 25.63] },
+        { label: '+ EPO',      color: '#93c5fd', data: [25.50, 21.60, 27.00] },
+        { label: '+ Ours',     color: '#2563eb', data: [25.66, 22.06, 27.08] },
+        { label: '+ Ours+feat',color: '#1e3a8a', data: [25.64, 22.04, 27.24] },
+        { label: 'COLMAP+LoMa',color: '#10b981', data: [25.57, 21.02, 27.07] }
+      ];
+      return new Chart(el, {
+        type: 'bar',
+        data: { labels: labels, datasets: series.map(function(s) { return { label: s.label, data: s.data, backgroundColor: s.color, borderRadius: 3 }; }) },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.5,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 19, max: 28, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-nvs-lpips': function(el) {
+      var labels = ['Mip-NeRF 360', 'T&T', '7-Scenes'];
+      var series = [
+        { label: 'VGGT-Ω',     color: '#94a3b8', data: [0.207, 0.256, 0.210] },
+        { label: '+ EPO',      color: '#93c5fd', data: [0.177, 0.197, 0.179] },
+        { label: '+ Ours',     color: '#2563eb', data: [0.174, 0.183, 0.178] },
+        { label: '+ Ours+feat',color: '#1e3a8a', data: [0.174, 0.183, 0.178] },
+        { label: 'COLMAP+LoMa',color: '#10b981', data: [0.175, 0.208, 0.176] }
+      ];
+      return new Chart(el, {
+        type: 'bar',
+        data: { labels: labels, datasets: series.map(function(s) { return { label: s.label, data: s.data, backgroundColor: s.color, borderRadius: 3 }; }) },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 1.5,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 0.15, max: 0.27, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    },
+    'chart-online-indoor': function(el) {
+      var labels = ['TUM fr1', 'ETH3D', 'Replica', '7-Scenes', 'EuRoC'];
+      var series = [
+        { label: 'MASt3R-SLAM',            color: '#cbd5e1', data: [6.08, 6.58, 4.48, 4.52, 21.01] },
+        { label: 'VGGT-SLAM 2.0 (VGGT-Ω)', color: '#93c5fd', data: [2.82, 1.29, 1.08, 3.22, 9.83] },
+        { label: 'AMB3R-SLAM',             color: '#fbbf24', data: [2.26, 4.52, 1.36, 1.74, 8.77] },
+        { label: 'VGGT-Ω† (no ref.)',      color: '#94a3b8', data: [3.33, 1.33, 1.80, 1.62, 9.31] },
+        { label: '+ Ours',                 color: '#2563eb', data: [2.62, 0.97, 0.39, 1.03, 4.73] }
+      ];
+      return buildSquashedBarChart(el, labels, series, 10, 0.25, [0, 2, 4, 6, 8, 10, 15, 20], 22);
+    },
+    'chart-online-outdoor': function(el) {
+      var labels = ['T&T', 'Oxford Spires', 'KITTI§'];
+      var series = [
+        { label: 'MASt3R-SLAM',            color: '#cbd5e1', data: [2.40, 16.61, null] },
+        { label: 'VGGT-SLAM 2.0 (VGGT-Ω)', color: '#93c5fd', data: [0.50, 1.88, 19.99] },
+        { label: 'AMB3R-SLAM',             color: '#fbbf24', data: [0.48, 2.17, 9.38] },
+        { label: 'VGGT-Ω† (no ref.)',      color: '#94a3b8', data: [0.44, 1.38, 11.48] },
+        { label: '+ Ours',                 color: '#2563eb', data: [0.40, 1.22, 10.83] }
+      ];
+      return buildSquashedBarChart(el, labels, series, 10, 0.25, [0, 2, 4, 6, 8, 10, 15, 20], 22);
+    },
+    'chart-reloc': function(el) {
+      var labels = ['7-Scenes (5cm/5°)', 'Indoor-6 (5cm/5°)', 'Cambridge (50cm/5°)', 'LaMAR (1m/5°)'];
+      var series = [
+        { label: 'HLoc+LightGlue', color: '#10b981', data: [86.1, 73.2, 95.1, 64.3] },
+        { label: 'HLoc+LoMa',      color: '#059669', data: [86.0, 86.0, 93.8, 77.3] },
+        { label: 'GLACE',          color: '#fbbf24', data: [95.4, 43.7, 92.7, 0.0] },
+        { label: 'Reloc3r',        color: '#cbd5e1', data: [78.7, 47.4, 64.2, 49.3] },
+        { label: 'VGGT-Ω',         color: '#94a3b8', data: [94.6, 85.2, 81.3, 55.6] },
+        { label: '+ Ours',         color: '#2563eb', data: [97.7, 90.3, 94.4, 78.8] },
+        { label: '+ Ours+feat',    color: '#1e3a8a', data: [98.0, 90.1, 94.9, 79.0] }
+      ];
+      return new Chart(el, {
+        type: 'bar',
+        data: { labels: labels, datasets: series.map(function(s) { return { label: s.label, data: s.data, backgroundColor: s.color, borderRadius: 3 }; }) },
+        options: {
+          responsive: true, maintainAspectRatio: true, aspectRatio: 2.2,
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, color: '#374151' } }, tooltip: TOOLTIP_1D },
+          scales: {
+            x: { grid: { display: false }, ticks: TICK },
+            y: { min: 40, max: 100, grid: YGRID, border: { display: false }, ticks: TICK }
+          }
+        }
+      });
+    }
+  };
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.id;
+      if (chartFactories[id]) {
+        chartFactories[id](entry.target);
+        delete chartFactories[id];
+      }
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  Object.keys(chartFactories).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+  </script>
+
+  <script>
+  // Display the lightweight first-frame JPG immediately; once the rest of the page finishes loading,
+  // preload each animated GIF in the background and swap it in while visible on screen.
+  (function () {
+    function loadGifs() {
+      document.querySelectorAll('img[data-gif]').forEach(function (img) {
+        var posterSrc = img.getAttribute('src');
+        var gifSrc = img.getAttribute('data-gif');
+        var ready = false;
+        var visible = false;
+
+        function sync() {
+          if (!ready) return;
+          img.src = visible ? gifSrc : posterSrc;
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            visible = entries[entries.length - 1].isIntersecting;
+            sync();
+          }, { threshold: 0 });
+          io.observe(img);
+        } else {
+          visible = true;
+        }
+
+        var pre = new Image();
+        pre.onload = function () {
+          ready = true;
+          sync();
+        };
+        pre.src = gifSrc;
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      loadGifs();
+    } else {
+      window.addEventListener('load', loadGifs);
+    }
+  })();
+  </script>
+
+</body>
+</html>

@@ -7,6 +7,10 @@ epo/*.pdf
 **/.DS_Store
 sandesc/sandesc_latex/
 epo/plots_png/
+epo_revisited/CVPR_2027___EPO_Revisited.pdf
+epo_revisited/CVPR-2027-EPO-Revisited/
+epo_revisited/epo_lm/
+epo_revisited/supplementary/
 
 # CV: ship only the compiled PDF, keep LaTeX source/build files out.
 CV/*
