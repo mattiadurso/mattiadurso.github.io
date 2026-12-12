@@ -267,7 +267,7 @@
           </div>
         </div>
         <figcaption>
-          Edge-based refinement of 3D foundation model reconstructions, from unordered photo collections and from video.
+          Edge-based refinement of 3DFM reconstructions, from unordered photo collections and from video. Runtime measured on an RTX&nbsp;4090.
         </figcaption>
       </figure>
     </div>
@@ -1003,7 +1003,7 @@ void main() {
     const pts = Math.round((m.n_dense + m.n_edge) / 1000) + 'k points shown';
     const time = m.runtime ? ' &middot; ' + Math.round(m.runtime) + ' s runtime' : '';
     return '<b>' + m.name + '</b> &middot; ' + m.dataset + ' &middot; ' + (online ? 'online' : 'offline') +
-      '<br>' + acc + '<br>' + imgs + ' &middot; ' + pts + time;
+      '<br>' + acc + '<br>' + imgs + time + ' &middot; ' + pts;
   }
 
   function pointSizes() { if (current) sizePoints(renderer, camera, current.dense, current.edges, current.meta.rad); }
