@@ -769,8 +769,7 @@
         { label: 'MASt3R-SLAM',            color: '#cbd5e1', data: [6.58, 4.48, 4.52, 6.08, 21.01, null, 2.40, 16.61] },
         { label: 'VGGT-SLAM 2.0 (VGGT-Ω)', color: '#93c5fd', data: [1.29, 1.08, 3.22, 2.82, 9.83, 19.99, 0.50, 1.88] },
         { label: 'AMB3R-SLAM',             color: '#fbbf24', data: [4.52, 1.36, 1.74, 2.26, 8.77, 9.38, 0.48, 2.17] },
-        { label: 'VGGT-Ω† (no ref.)',      color: '#94a3b8', data: [1.33, 1.80, 1.62, 3.33, 9.31, 11.48, 0.44, 1.38] },
-        { label: '+ Ours',                 color: '#2563eb', data: [0.97, 0.39, 1.03, 2.62, 4.73, 10.83, 0.40, 1.22] }
+        { label: 'VGGT-Ω + EPO',           color: '#2563eb', data: [0.97, 0.39, 1.03, 2.62, 4.73, 10.83, 0.40, 1.22] }
       ];
       var best = labels.map(function(_, i) {
         return Math.min.apply(null, series.map(function(s) { return s.data[i]; }).filter(function(v) { return v != null; }));
