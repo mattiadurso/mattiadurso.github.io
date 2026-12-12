@@ -792,7 +792,7 @@ a:focus {
   max-width: 960px;
   margin: 0 auto;
 }
-.figure-stack.is-wide { max-width: 1060px; } /* wider than the text, narrower than the viewer (1152px+) */
+.figure-stack.is-wide { max-width: 1120px; } /* wider than the text, narrower than the viewer (1152px+) */
 
 /* Two figures side by side on desktop, stacked on mobile */
 .figure-row {
@@ -1373,7 +1373,7 @@ a:focus {
 .mp-epo .mp-res { left: 46.5cqw; right: auto; width: 12.5cqw; top: 15.8cqw; height: 5.4cqw; overflow: visible; }
 .mp-res polyline { fill: none; stroke: #9cc0ff; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .mp-res circle { fill: #fff; }
-.mp-epo .mp-out { left: 45cqw; right: auto; width: 15cqw; bottom: 2.4cqw; }
+.mp-epo .mp-out { bottom: 1.6cqw; } /* centred along the box's bottom, under both the views and the error plot */
 .ma-recon {
   cursor: pointer;
   overflow: hidden;
