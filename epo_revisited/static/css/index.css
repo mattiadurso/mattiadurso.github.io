@@ -1375,6 +1375,7 @@ a:focus {
 .mp-res circle { fill: #fff; }
 .mp-epo .mp-out { left: 45cqw; right: auto; width: 15cqw; bottom: 2.4cqw; }
 .ma-recon {
+  cursor: pointer;
   overflow: hidden;
   border-radius: 1cqw;
   background: #0e0e0e;
