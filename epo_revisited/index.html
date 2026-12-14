@@ -94,6 +94,11 @@
       .pub-icon-link { width: 4.6rem; margin: 0.5rem 0.1rem; }
       .pub-icon-circle { width: 42px; height: 42px; font-size: 1.15rem; }
     }
+    @media (min-width: 1216px) { /* desktop: the title on one line, wider than the 960px column, shrunk just enough to fit */
+      .publication-title { white-space: nowrap; font-size: min(3rem, calc((100vw - 4rem) / 26.2)) !important;
+                           margin-left: calc(50% - 50vw + 2rem); margin-right: calc(50% - 50vw + 2rem); }
+      .publication-title br { display: none; }
+    }
   </style>
 
   <!-- Structured Data for Academic Papers -->
