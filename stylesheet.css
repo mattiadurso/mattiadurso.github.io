@@ -269,6 +269,11 @@ a:hover {
   margin-bottom: 2.25rem;
   max-width: 60ch;
 }
+/* desktop: break after the comma, not mid-phrase; smaller screens wrap freely */
+.section-intro br { display: none; }
+@media (min-width: 1024px) {
+  .section-intro br { display: inline; }
+}
 
 /* ─────────────────────────────────────────────
    Papers
