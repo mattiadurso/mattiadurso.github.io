@@ -469,7 +469,7 @@ code {
   font-weight: 500;
 }
 
-.paper-venue { background: var(--background-accent); color: var(--text-secondary); }
+.paper-venue { color: var(--text-secondary); }
 .badge { background: #f5f3e8; color: #c0392b; border: 1px solid transparent; transition: var(--transition); }
 .badge:hover { color: #c0392b; border-color: var(--primary-color); box-shadow: var(--shadow-md); transform: translateY(-1px); }
 
