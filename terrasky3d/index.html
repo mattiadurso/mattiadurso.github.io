@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="TerraSky3D: Multi-View Reconstructions of European Landmarks in 4K - D'Urso et al.">
+  <meta name="description" content="49,024 4K images of European landmarks in 161 aerial, ground and mixed scenes, with camera poses, multi-view depth maps and masks.">
+  <meta name="keywords" content="TerraSky3D, 3D Reconstruction, Dataset, Multi-View Stereo, Structure-from-Motion, Aerial-to-Ground, Depth Estimation, 4K">
+  <meta name="author" content="Mattia D'Urso, Yuxi Hu, Christian Sormann, Mattia Rossi, Friedrich Fraundorfer">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Institute for Visual Computing, Graz University of Technology">
+  <meta property="og:title" content="TerraSky3D: Multi-View Reconstructions of European Landmarks in 4K">
+  <meta property="og:description" content="49,024 4K images of European landmarks in 161 aerial, ground and mixed scenes, with camera poses, multi-view depth maps and masks.">
+  <meta property="og:url" content="https://mattiadurso.com/terrasky3d/">
+  <meta property="og:image" content="https://mattiadurso.com/terrasky3d/static/images/teaser.jpg">
+  <meta property="og:image:alt" content="Point cloud of a TerraSky3D scene, fused from its multi-view depth maps">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TerraSky3D: Multi-View Reconstructions of European Landmarks in 4K">
+  <meta name="twitter:description" content="49,024 4K images of European landmarks in 161 aerial, ground and mixed scenes, with camera poses, multi-view depth maps and masks.">
+  <meta name="twitter:image" content="https://mattiadurso.com/terrasky3d/static/images/teaser.jpg">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="TerraSky3D: Multi-View Reconstructions of European Landmarks in 4K">
+  <meta name="citation_author" content="D'Urso, Mattia">
+  <meta name="citation_author" content="Hu, Yuxi">
+  <meta name="citation_author" content="Sormann, Christian">
+  <meta name="citation_author" content="Rossi, Mattia">
+  <meta name="citation_author" content="Fraundorfer, Friedrich">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2603.28287">
+
+  <meta name="theme-color" content="#b45309">
+
+  <link rel="canonical" href="https://mattiadurso.com/terrasky3d/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>TerraSky3D - D'Urso et al.</title>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured data (Google Dataset Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "TerraSky3D",
+    "description": "49,024 4K images of European landmarks in 161 aerial, ground and mixed scenes, with camera poses, multi-view depth maps and masks.",
+    "url": "https://mattiadurso.com/terrasky3d/",
+    "sameAs": "https://huggingface.co/datasets/mattia-durso/TerraSky3D",
+    "citation": "https://arxiv.org/abs/2603.28287",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "version": "1.1",
+    "keywords": ["3D Reconstruction", "Multi-View Stereo", "Structure-from-Motion", "Aerial-to-Ground", "Depth Estimation"],
+    "creator": [
+      { "@type": "Person", "name": "Mattia D'Urso", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } },
+      { "@type": "Person", "name": "Yuxi Hu", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } },
+      { "@type": "Person", "name": "Christian Sormann", "affiliation": { "@type": "Organization", "name": "Sony Europe" } },
+      { "@type": "Person", "name": "Mattia Rossi", "affiliation": { "@type": "Organization", "name": "Sony Europe" } },
+      { "@type": "Person", "name": "Friedrich Fraundorfer", "affiliation": { "@type": "Organization", "name": "Graz University of Technology" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title"><b>TerraSky3D</b><br>Multi-View Reconstructions of European Landmarks in&nbsp;4K</h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block">
+            <a href="https://mattiadurso.com/" target="_blank" rel="noopener">Mattia D'Urso</a><sup>1</sup>
+          </span>
+          <span class="author-block">
+            <a href="https://scholar.google.com/citations?user=U6yM89YAAAAJ&hl=en" target="_blank" rel="noopener">Yuxi Hu</a><sup>1</sup>
+          </span>
+          <span class="author-block">
+            <a href="https://scholar.google.com/citations?user=6uZVF04AAAAJ&hl=en" target="_blank" rel="noopener">Christian Sormann</a><sup>2</sup>
+          </span>
+          <span class="author-block">
+            <a href="https://scholar.google.com/citations?user=DA3nSvgAAAAJ&hl=en" target="_blank" rel="noopener">Mattia Rossi</a><sup>2</sup>
+          </span>
+          <span class="author-block">
+            <a href="https://ivc.tugraz.at/people/friedrich-fraundorfer/" target="_blank" rel="noopener">Friedrich Fraundorfer</a><sup>1</sup>
+          </span>
+        </div>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><sup>1</sup>Graz University of Technology</span>
+          <span class="author-block"><sup>2</sup>Sony Europe</span>
+        </div>
+        <p class="hero-tags">
+          <span class="paper-venue">3DMV@CVPR 2026</span>
+          <a class="badge" href="https://3dmv.org/2026/#awards" target="_blank" rel="noopener">🥈 Best Paper Runner-up</a>
+        </p>
+        <!-- EPO Revisited's icons (Font Awesome 5, Academicons) as inline SVG, so neither library is loaded -->
+        <div class="publication-links">
+          <a href="https://huggingface.co/datasets/mattia-durso/TerraSky3D" target="_blank" rel="noopener" class="pub-icon-link" title="Dataset on Hugging Face">
+            <span class="pub-icon-circle"><svg class="icon-svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448 73.143v45.714C448 159.143 347.667 192 224 192S0 159.143 0 118.857V73.143C0 32.857 100.333 0 224 0s224 32.857 224 73.143zM448 176v102.857C448 319.143 347.667 352 224 352S0 319.143 0 278.857V176c48.125 33.143 136.208 48.572 224 48.572S399.874 209.143 448 176zm0 160v102.857C448 479.143 347.667 512 224 512S0 479.143 0 438.857V336c48.125 33.143 136.208 48.572 224 48.572S399.874 369.143 448 336z"/></svg></span>
+            <span class="pub-icon-label">Dataset</span>
+          </a>
+          <a href="https://arxiv.org/abs/2603.28287" target="_blank" rel="noopener" class="pub-icon-link" title="arXiv">
+            <span class="pub-icon-circle"><svg class="icon-svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path transform="matrix(1.55 0 0 -1.55 -123.2 553.6)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></svg></span>
+            <span class="pub-icon-label">arXiv</span>
+          </a>
+          <a href="https://github.com/mattiadurso/TerraSky3D" target="_blank" rel="noopener" class="pub-icon-link" title="Code">
+            <span class="pub-icon-circle"><svg class="icon-svg" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+            <span class="pub-icon-label">Code</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- The 3D viewer (EPO Revisited's, without its edges and split line). Each scene (static/scenes/<public name>.bin +
+     .json) downloads when its tab is opened; the default one once the page has loaded. Script at the bottom. -->
+<section class="hero teaser is-small">
+  <div class="hero-body">
+    <div class="container">
+      <figure class="figure scene-viewer" id="scene-viewer">
+        <div class="sv-splits" role="group" aria-label="Dataset split">
+          <button class="sv-split-btn" data-split="train" aria-pressed="true">Train</button>
+          <button class="sv-split-btn" data-split="test" aria-pressed="false">Test</button>
+        </div>
+        <div class="sv-tabs" role="tablist" aria-label="Training scenes" data-split="train">
+          <button class="sv-tab" role="tab" data-scene="AG_0000" aria-selected="true">AG_0000</button>
+          <button class="sv-tab" role="tab" data-scene="AG_0003" aria-selected="false">AG_0003</button>
+          <button class="sv-tab" role="tab" data-scene="AG_0008" aria-selected="false">AG_0008</button>
+          <button class="sv-tab" role="tab" data-scene="AG_0011" aria-selected="false">AG_0011</button>
+          <button class="sv-tab" role="tab" data-scene="AG_0021" aria-selected="false">AG_0021</button>
+          <button class="sv-tab" role="tab" data-scene="AG_0026" aria-selected="false">AG_0026</button>
+          <button class="sv-tab" role="tab" data-scene="A_0003" aria-selected="false">A_0003</button>
+          <button class="sv-tab" role="tab" data-scene="A_0004" aria-selected="false">A_0004</button>
+          <button class="sv-tab" role="tab" data-scene="G_0063" aria-selected="false">G_0063</button>
+          <button class="sv-tab" role="tab" data-scene="G_0081" aria-selected="false">G_0081</button>
+          <button class="sv-tab" role="tab" data-scene="G_0088" aria-selected="false">G_0088</button>
+          <button class="sv-tab" role="tab" data-scene="G_0102" aria-selected="false">G_0102</button>
+        </div>
+        <div class="sv-tabs" role="tablist" aria-label="Test scenes" data-split="test" hidden>
+          <button class="sv-tab" role="tab" data-scene="udine_villalta_castle" aria-selected="true">Villalta Castle</button>
+          <button class="sv-tab" role="tab" data-scene="udine_devils_bridge" aria-selected="false">Devil&rsquo;s Bridge</button>
+          <button class="sv-tab" role="tab" data-scene="udine_fagagna_church" aria-selected="false">Fagagna Church</button>
+          <button class="sv-tab" role="tab" data-scene="graz_church" aria-selected="false">Graz Church</button>
+          <button class="sv-tab" role="tab" data-scene="graz_townhall" aria-selected="false">Graz Town Hall</button>
+          <button class="sv-tab" role="tab" data-scene="graz_university" aria-selected="false">Graz University</button>
+          <button class="sv-tab" role="tab" data-scene="munich_frauenkirche" aria-selected="false">Frauenkirche</button>
+          <button class="sv-tab" role="tab" data-scene="munich_marienplatz" aria-selected="false">Marienplatz</button>
+          <button class="sv-tab" role="tab" data-scene="munich_theatine_church" aria-selected="false">Theatine Church</button>
+          <button class="sv-tab" role="tab" data-scene="salzburg_andrakirche" aria-selected="false">Andr&auml;kirche</button>
+          <button class="sv-tab" role="tab" data-scene="salzburg_recthe_altstadt" aria-selected="false">Rechte Altstadt</button>
+          <button class="sv-tab" role="tab" data-scene="vienna_state_opera" aria-selected="false">Vienna Opera</button>
+        </div>
+        <!-- the stats and camera boxes lie over the stage's bottom corners on desktop, in a bar below it on phones -->
+        <div class="sv-frame">
+          <div class="sv-stage">
+            <canvas aria-label="Interactive 3D reconstruction"></canvas>
+            <div class="sv-loading">Loading&hellip;</div>
+          </div>
+          <div class="sv-bar">
+            <div class="sv-stats"></div>
+            <div class="sv-toggles" hidden>
+              <label class="sv-cam-aerial"><input type="checkbox" data-layer="aerial" checked> Aerial cameras</label>
+              <label class="sv-cam-ground"><input type="checkbox" data-layer="ground" checked> Ground cameras</label>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          Point clouds fused from the dataset&rsquo;s multi-view depth maps. Training scenes are named by type: AG aerial and ground, A aerial, G ground.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Numbers: the values in the HTML are v1.1's; the script at the bottom replaces them with the live ones -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The Dataset in Numbers</h2>
+    <div class="stat-row">
+      <div class="stat"><b data-stat="scenes">161</b><span>scenes</span></div>
+      <div class="stat"><b data-stat="images">49,024</b><span>4K images</span></div>
+      <div class="stat"><b data-stat="pairs">2.76M</b><span>image pairs</span></div>
+      <div class="stat"><b data-stat="size">272 GB</b><span>to download</span></div>
+      <div class="stat"><b data-stat="downloads">15.0k</b><span>downloads so far</span></div>
+    </div>
+    <div class="table-container">
+      <table class="table is-fullwidth numbers-table">
+        <thead><tr><th></th><th>Train</th><th>Test</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr data-row="Scenes"><td>Scenes</td><td>149</td><td>12</td><td>161</td></tr>
+          <tr data-row="scenes-G" class="is-sub"><td>Ground</td><td>117</td><td>9</td><td>126</td></tr>
+          <tr data-row="scenes-A" class="is-sub"><td>Aerial</td><td>5</td><td>0</td><td>5</td></tr>
+          <tr data-row="scenes-AG" class="is-sub"><td>Aerial + ground</td><td>27</td><td>3</td><td>30</td></tr>
+          <tr data-row="Images"><td>Images</td><td>46,006</td><td>3,018</td><td>49,024</td></tr>
+          <tr data-row="Pairs"><td>Image pairs</td><td>2,714,398</td><td>43,720</td><td>2,758,118</td></tr>
+          <tr data-row="Ground" class="is-sub"><td>Ground &ndash; ground</td><td>1,772,483</td><td>32,718</td><td>1,805,201</td></tr>
+          <tr data-row="Aerial" class="is-sub"><td>Aerial &ndash; aerial</td><td>728,502</td><td>6,308</td><td>734,810</td></tr>
+          <tr data-row="Mixed" class="is-sub"><td>Aerial &ndash; ground</td><td>213,413</td><td>4,694</td><td>218,107</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="numbers-note">
+      Every scene comes with its images, camera calibration and poses, depth maps, and geometric and semantic masks.<br>
+      Version <span data-stat="version">1.1</span>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Numbers are read live from <a href="https://huggingface.co/datasets/mattia-durso/TerraSky3D" target="_blank" rel="noopener">Hugging Face</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" title="Copy BibTeX to clipboard">
+        <svg class="icon-svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@inproceedings{durso2026terrasky3d,
+  title     = {TerraSky3D: Multi-View Reconstructions of European Landmarks in 4K},
+  author    = {D'Urso, Mattia and Hu, Yuxi and Sormann, Christian and Rossi, Mattia and Fraundorfer, Friedrich},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p class="is-size-7" style="color:var(--text-light);">
+      Graz University of Technology &nbsp;&middot;&nbsp; Sony Europe &nbsp;&middot;&nbsp; 2026
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  <script>
+  document.querySelector('.copy-bibtex-btn').addEventListener('click', function () {
+    var btn = this, text = btn.querySelector('.copy-text');
+    navigator.clipboard.writeText(document.getElementById('bibtex-code').textContent).then(function () {
+      btn.classList.add('copied');
+      text.textContent = 'Cop'; // the stylesheet adds "ied!"
+      setTimeout(function () { btn.classList.remove('copied'); text.textContent = 'Copy'; }, 2000);
+    });
+  });
+
+  // Live numbers from Hugging Face; whatever fails to load keeps the value written in the HTML.
+  (function () {
+    var REPO = 'datasets/mattia-durso/TerraSky3D', HF = 'https://huggingface.co/';
+    var get = function (url, kind) { return fetch(HF + url).then(function (r) { return r.ok ? r[kind]() : Promise.reject(); }); };
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    var stat = function (key, text) { document.querySelector('[data-stat="' + key + '"]').textContent = text; };
+    var row = function (key, train, test) {
+      var td = document.querySelectorAll('[data-row="' + key + '"] td');
+      [train, test, train + test].forEach(function (n, i) { td[i + 1].textContent = fmt(n); });
+    };
+
+    // scenes, images and pairs: the statistics table of the dataset card
+    get(REPO + '/raw/main/README.md', 'text').then(function (md) {
+      var re = /\*\*(Scenes|Images|Pairs|Ground|Aerial|Mixed)\*\*\s*\|\s*([\d,]+)\s*\|\s*\/\s*\|\s*([\d,]+)/g, m;
+      var num = function (s) { return +s.replace(/,/g, ''); };
+      while ((m = re.exec(md))) {
+        var a = num(m[2]), b = num(m[3]);
+        row(m[1], a, b);
+        if (m[1] === 'Scenes') stat('scenes', fmt(a + b));
+        if (m[1] === 'Images') stat('images', fmt(a + b));
+        if (m[1] === 'Pairs') stat('pairs', ((a + b) / 1e6).toFixed(2) + 'M');
+      }
+      var v = md.match(/Statistics \(v([\d.]+)\)/);
+      if (v) stat('version', v[1]);
+    }).catch(function () {});
+
+    // size and training scene types: the scene archives (test names carry no type, their three rows stay 9 / 0 / 3)
+    Promise.all(['train', 'test'].map(function (s) { return get('api/' + REPO + '/tree/main/' + s + '?limit=1000', 'json'); })).then(function (splits) {
+      var tars = splits.map(function (s) { return s.filter(function (f) { return /\.tar$/.test(f.path); }); });
+      var count = function (type) { return tars[0].filter(function (f) { return f.path.indexOf('train/' + type + '_') === 0; }).length; };
+      row('scenes-G', count('G'), 9);
+      row('scenes-A', count('A'), 0);
+      row('scenes-AG', count('AG'), 3);
+      stat('size', Math.round(tars[0].concat(tars[1]).reduce(function (n, f) { return n + f.size; }, 0) / 1e9) + ' GB');
+    }).catch(function () {});
+
+    get('api/' + REPO + '?expand[]=downloadsAllTime', 'json').then(function (d) {
+      stat('downloads', (Math.floor(d.downloadsAllTime / 100) / 10).toFixed(1) + 'k');
+    }).catch(function () {});
+  })();
+  </script>
+
+  <script type="module">
+  // 3D scene viewer, as on EPO Revisited. Once the page has loaded, three.js r160 (static/js/three, OrbitControls'
+  // import pointed at the local build) and the default scene (the selected Train tab) are fetched; every other scene's
+  // .json + .bin downloads when its tab is first opened, and all stay cached. The .bin holds xyz (uint16, quantized
+  // over the json's box, so the GPU dequantizes through the object's position and scale), then rgb (uint8).
+  const root = document.getElementById('scene-viewer');
+  const stage = root.querySelector('.sv-stage');
+  const canvas = stage.querySelector('canvas');
+  const statsBox = root.querySelector('.sv-stats');
+  const loadingBox = stage.querySelector('.sv-loading');
+  const splitBtns = [...root.querySelectorAll('.sv-split-btn')];
+  const tabLists = [...root.querySelectorAll('.sv-tabs')];
+  const tabs = [...root.querySelectorAll('.sv-tab')];
+  const toggles = root.querySelector('.sv-toggles');
+  const boxes = [...toggles.querySelectorAll('input')];
+  const CAMS = [['ground', 0xfbbf24], ['aerial', 0x4696eb]]; // drawn in this order
+  const DENSE_K = 0.0028; // point size in world units, as a fraction of the scene radius (EPO Revisited's is 0.004)
+  const cache = {};
+  let THREE, OrbitControls, renderer, scene, camera, controls, current = null, wanted = null, ready = null;
+  let visible = false, raf = 0;
+
+  const VS = `uniform float uSize, uMin, uMax;
+varying vec3 vC;
+void main() {
+  vC = color;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * mv;
+  gl_PointSize = clamp(uSize / -mv.z, uMin, uMax);
+}`;
+  const FS = `varying vec3 vC;
+void main() { gl_FragColor = vec4(vC, 1.0); }`;
+
+  function setLoading(text) {
+    loadingBox.hidden = !text;
+    if (text) loadingBox.textContent = text;
+  }
+
+  function cloud(buf, n, box) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(buf, 0, n * 3), 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(buf, n * 6, n * 3), 3, true));
+    const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, vertexColors: true,
+      uniforms: { uSize: { value: 1 }, uMin: { value: 1 }, uMax: { value: 1 } } });
+    const p = new THREE.Points(g, m);
+    const [lo, hi] = box;
+    p.position.set(lo[0], lo[1], lo[2]);
+    p.scale.set(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+    p.frustumCulled = false;
+    return p;
+  }
+
+  function frusta(flat, color) { // per camera: apex, then its picture's 4 corners
+    const v = [];
+    for (let i = 0; i < flat.length; i += 15) {
+      const a = flat.slice(i, i + 3);
+      for (let k = 0; k < 4; k++) {
+        const c = flat.slice(i + 3 + 3 * k, i + 6 + 3 * k), d = flat.slice(i + 3 + 3 * ((k + 1) % 4), i + 6 + 3 * ((k + 1) % 4));
+        v.push(...a, ...c, ...c, ...d);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, depthTest: false }));
+    l.frustumCulled = false;
+    return l;
+  }
+
+  function facesOneWay(flat, up) { // the cameras mostly look one way (a front, not an object seen all around)
+    const U = new THREE.Vector3(up[0], up[1], up[2]), f = new THREE.Vector3(), sum = new THREE.Vector3();
+    let n = 0;
+    for (let i = 0; i < flat.length; i += 15) {
+      f.set(0, 0, 0);
+      for (let k = 0; k < 4; k++) f.add(new THREE.Vector3(flat[i + 3 + 3 * k] - flat[i], flat[i + 4 + 3 * k] - flat[i + 1], flat[i + 5 + 3 * k] - flat[i + 2]));
+      f.addScaledVector(U, -f.dot(U));
+      if (f.lengthSq() === 0) continue;
+      sum.add(f.normalize());
+      n++;
+    }
+    return n > 0 && sum.length() / n > 0.4;
+  }
+
+  async function fetchBin(url, id) { // with a percentage while it downloads
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(url + ': ' + r.status);
+    const total = +r.headers.get('Content-Length') || 0;
+    if (!r.body || !total) return r.arrayBuffer();
+    const parts = [], rd = r.body.getReader();
+    let got = 0;
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      if (wanted === id) setLoading('Loading ' + Math.min(100, Math.round(100 * got / total)) + '%');
+    }
+    const out = new Uint8Array(got);
+    let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out.buffer;
+  }
+
+  function fetchScene(id) {
+    if (!cache[id]) cache[id] = (async () => {
+      const [meta, buf] = await Promise.all([
+        fetch('static/scenes/' + id + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+        fetchBin('static/scenes/' + id + '.bin', id)]);
+      const group = new THREE.Group(), points = cloud(buf, meta.n, meta.box), cams = {};
+      group.add(points);
+      CAMS.forEach(([k, color], i) => {
+        if (!meta.cams[k].length) return;
+        cams[k] = frusta(meta.cams[k], color);
+        cams[k].renderOrder = 10 + i;
+        group.add(cams[k]);
+      });
+      return { meta, group, points, cams };
+    })().catch((e) => { delete cache[id]; throw e; });
+    return cache[id];
+  }
+
+  const fmt = (n) => n.toLocaleString('en-US');
+  function statsHTML(m, name) {
+    const mixed = m.aerial && m.aerial < m.images;
+    return '<b>' + name + '</b> &middot; ' + m.type +
+      '<br>' + fmt(m.images) + ' images' + (mixed ? ' (' + fmt(m.aerial) + ' aerial, ' + fmt(m.images - m.aerial) + ' ground)' : '') +
+      ' &middot; ' + (m.n / 1e6).toFixed(0) + 'M points shown';
+  }
+
+  function pointSizes() {
+    if (!current) return;
+    const pr = renderer.getPixelRatio(), u = current.points.material.uniforms;
+    const fpx = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    u.uSize.value = DENSE_K * current.meta.rad * fpx;
+    u.uMin.value = 1; // device pixel
+    u.uMax.value = 8 * pr;
+  }
+
+  function applyToggles() {
+    if (!current) return;
+    boxes.forEach((b) => {
+      const obj = current.cams[b.dataset.layer];
+      b.disabled = !obj;
+      b.parentElement.classList.toggle('is-unavailable', !obj);
+      if (obj) obj.visible = b.checked;
+    });
+  }
+
+  function frameScene(m) {
+    camera.up.set(m.up[0], m.up[1], m.up[2]);
+    camera.position.set(m.eye[0], m.eye[1], m.eye[2]);
+    camera.near = m.rad * 0.01;
+    camera.far = m.rad * 100;
+    camera.updateProjectionMatrix();
+    if (controls) controls.dispose();
+    controls = new OrbitControls(camera, canvas); // takes camera.up as its orbit axis when made, so one per scene
+    controls.target.set(m.target[0], m.target[1], m.target[2]);
+    controls.enableDamping = true;
+    // Until the first drag: a scene seen all around turns slowly; a front (cameras looking one way) swings 60° to
+    // either side of the start view instead, so the camera never goes round to its back.
+    const front = facesOneWay([...m.cams.aerial, ...m.cams.ground], m.up);
+    controls.autoRotate = !front;
+    controls.autoRotateSpeed = 0.6;
+    swing = front ? { t0: performance.now(), last: 0 } : null;
+    controls.addEventListener('start', () => { controls.autoRotate = false; swing = null; });
+    controls.update();
+  }
+
+  const SWING = (60 * Math.PI) / 180, SWING_T = 30000; // ±60°, one full swing every 30 s
+  let swing = null; // { t0, last angle } while a front swings
+  function swingStep() {
+    const a = SWING * Math.sin((2 * Math.PI * (performance.now() - swing.t0)) / SWING_T);
+    const off = camera.position.clone().sub(controls.target).applyAxisAngle(camera.up, a - swing.last);
+    camera.position.copy(controls.target).add(off);
+    swing.last = a;
+  }
+
+  async function show(tab) { // tab: the scene's button
+    const id = tab.dataset.scene;
+    wanted = id;
+    tab.parentElement.querySelectorAll('.sv-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    statsBox.innerHTML = '';
+    setLoading('Loading…');
+    if (!(await (ready ||= init())) || wanted !== id) return;
+    let s;
+    try { s = await fetchScene(id); } catch (e) { if (wanted === id) setLoading('Could not load this scene.'); return; }
+    if (wanted !== id) return;
+    if (current) scene.remove(current.group);
+    current = s;
+    scene.add(s.group);
+    setLoading(null);
+    toggles.hidden = false;
+    frameScene(s.meta);
+    pointSizes();
+    applyToggles();
+    statsBox.innerHTML = statsHTML(s.meta, tab.innerHTML);
+    wake();
+  }
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    pointSizes();
+  }
+
+  function tick() { // draws only while the viewer is on screen
+    if (!visible) { raf = 0; return; }
+    if (swing) swingStep();
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(tick);
+  }
+  function wake() { if (visible && !raf && renderer) raf = requestAnimationFrame(tick); }
+
+  async function init() { // true once the renderer is ready
+    try {
+      THREE = await import('./static/js/three/three.module.min.js');
+      ({ OrbitControls } = await import('./static/js/three/OrbitControls.js'));
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+    } catch (e) {
+      setLoading('The 3D viewer needs WebGL, which this browser does not offer.');
+      return false;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x0e0f12);
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.01, 1000);
+    new ResizeObserver(resize).observe(stage);
+    resize();
+    boxes.forEach((b) => b.addEventListener('change', applyToggles));
+    return true;
+  }
+
+  // Train / Test: swaps the scene tabs and opens the one last seen in that split
+  const showSplit = (split) => {
+    splitBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.split === split)));
+    tabLists.forEach((l) => { l.hidden = l.dataset.split !== split; });
+    show(root.querySelector('.sv-tabs:not([hidden]) .sv-tab[aria-selected="true"]'));
+  };
+  splitBtns.forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') showSplit(b.dataset.split); }));
+  tabs.forEach((t) => t.addEventListener('click', () => show(t)));
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    wake();
+  }).observe(stage);
+  const preload = () => showSplit('train');
+  if (document.readyState === 'complete') preload(); else window.addEventListener('load', preload);
+  </script>
+</body>
+</html>

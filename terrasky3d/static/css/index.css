@@ -1,0 +1,522 @@
+/* Modern CSS Variables for consistent theming */
+:root {
+  --primary-color: #b45309;
+  --primary-hover: #92400e;
+  --secondary-color: #57534e;
+  --accent-color: #b45309;
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-light: #78716c;
+  --background-primary: #ffffff;
+  --background-secondary: #fafaf9;
+  --background-accent: #f5f5f4;
+  --border-color: #e7e5e4;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-accent: linear-gradient(#b45309, #b45309);
+  --gradient-subtle: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #fef3c7;
+  color: #1c1917;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-size: 16px;
+  background-color: var(--background-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-body {
+  padding: 4rem 1.5rem;
+}
+
+.publication-title {
+    font-family: 'Cormorant Garamond', 'Hoefler Text', Georgia, serif !important;
+    font-weight: 500 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 2rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.015em;
+}
+
+.publication-authors {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.publication-authors a {
+   color: var(--primary-color) !important;
+   text-decoration: none;
+   font-weight: 600;
+   transition: var(--transition);
+   position: relative;
+}
+
+.publication-authors a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: var(--gradient-accent);
+    transition: var(--transition);
+}
+
+.publication-authors a:hover::after {
+    width: 100%;
+}
+
+.publication-authors a:hover {
+    color: var(--primary-hover) !important;
+}
+
+.author-block {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+/* Section Titles */
+.title,
+.title.is-3 {
+  font-family: 'Cormorant Garamond', 'Hoefler Text', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+  margin-bottom: 2rem !important;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.title.is-3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-accent);
+  border-radius: 2px;
+}
+
+/* Footer */
+.footer {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 3rem 1.5rem;
+}
+
+.footer .content {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* BibTeX */
+pre {
+  background: var(--background-accent) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) !important;
+  padding: 1.5rem !important;
+  font-size: 0.9rem !important;
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+code {
+  background: var(--background-accent) !important;
+  color: var(--text-primary) !important;
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace !important;
+}
+
+.bibtex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.copy-bibtex-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.copy-bibtex-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.copy-bibtex-btn.copied {
+  background: #10b981;
+}
+
+.copy-bibtex-btn.copied .copy-text::after {
+  content: "ied!";
+}
+
+/* Figure */
+.figure {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.figure figcaption {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Icon links in the hero */
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.pub-icon-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  margin: 0.5rem 0.6rem;
+  transition: var(--transition);
+}
+
+.pub-icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: white;
+  font-size: 1.35rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.pub-icon-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.pub-icon-link:hover .pub-icon-circle {
+  background: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.pub-icon-link:hover .pub-icon-label {
+  color: var(--primary-color);
+}
+
+/* 3D scene viewer (the teaser): scene tabs above a dark stage with layer toggles (top right)
+   and the scene's stats (bottom left) laid over the canvas. No card around it. */
+.figure.scene-viewer {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.sv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.sv-tab {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sv-tab:hover { border-color: var(--text-secondary); }
+
+.sv-tab[aria-selected="true"] {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #fff;
+}
+
+.sv-frame { position: relative; } /* holds the stats and camera boxes, over the stage (desktop) or below it */
+
+.sv-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0e0f12;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.sv-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.sv-stage canvas:active { cursor: grabbing; }
+
+.sv-stats {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(14, 15, 18, 0.75);
+  color: #d1d5db;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+  pointer-events: none;
+}
+
+.sv-stats:empty { display: none; }
+.sv-stats b { color: #fff; font-weight: 600; }
+
+.sv-toggles {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(14, 15, 18, 0.75);
+  color: #e5e7eb;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+.sv-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sv-toggles[hidden] { display: none; }
+.sv-toggles label.is-unavailable { opacity: 0.35; cursor: default; }
+
+/* custom checkbox: a rounded box in the label's colour that fills, with a dark tick, when checked */
+.sv-toggles input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  color: inherit; /* inputs don't inherit the label's colour by default */
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: transparent center / 10px 10px no-repeat;
+  cursor: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.sv-toggles input:checked {
+  background-color: currentColor;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.8 5.2l2.2 2.2 4.2-4.6' fill='none' stroke='%230e0f12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.sv-toggles input:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 2px; }
+/* cameras in their frustum colours */
+.sv-cam-aerial { color: #60a5fa; }
+.sv-cam-ground { color: #fbbf24; }
+
+.sv-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.sv-loading[hidden] { display: none; }
+
+@media (max-width: 768px) {
+  .sv-stage { aspect-ratio: 4 / 3; border-radius: var(--border-radius) var(--border-radius) 0 0; }
+  /* phones: the stats and camera boxes in a dark bar under the stage instead of over the cloud */
+  .sv-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 12px 12px;
+    background: #0e0f12;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+  }
+  .sv-stats, .sv-toggles { position: static; max-width: none; padding: 0; background: none; }
+  .sv-stats { font-size: 11px; }
+  .sv-toggles { align-self: flex-start; gap: 4px 14px; }
+}
+
+/* Train / Test switch above the scene tabs */
+.sv-splits {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--border-color);
+}
+
+.sv-split-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.35rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sv-split-btn[aria-pressed="true"] {
+  background: var(--background-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.sv-tabs[hidden] { display: none; }
+
+/* Hero: the subtitle on one line on desktop, the viewer close below the links */
+.publication-title { font-size: 2.5rem !important; margin-bottom: 1rem !important; }
+.publication-authors + .publication-authors { margin-bottom: 0.75rem; }
+.author-block { white-space: nowrap; }
+.hero:first-of-type .hero-body { padding-top: 2.5rem; padding-bottom: 0.5rem; }
+.hero.teaser .hero-body { padding-top: 1rem; padding-bottom: 0; }
+
+.pub-icon-link { width: 5.75rem; margin: 0.5rem 0.25rem; }
+.icon-svg { height: 1em; }
+
+@media (max-width: 480px) {
+  .pub-icon-link { width: 4.6rem; margin: 0.5rem 0.1rem; }
+  .pub-icon-circle { width: 42px; height: 42px; font-size: 1.15rem; }
+}
+
+.bibtex-header .title { margin-bottom: 0 !important; padding-bottom: 0; }
+
+/* Venue and award, as on the main page */
+.paper-venue,
+.badge {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.paper-venue { background: var(--background-accent); color: var(--text-secondary); }
+.badge { background: #f5f3e8; color: #c0392b; border: 1px solid transparent; transition: var(--transition); }
+.badge:hover { color: #c0392b; border-color: var(--primary-color); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+/* Numbers: one row of tiles, then the train / test table */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat { text-align: center; }
+
+.stat b {
+  display: block;
+  font-family: 'Cormorant Garamond', 'Hoefler Text', Georgia, serif;
+  font-size: 2.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.stat span { font-size: 0.9rem; color: var(--text-light); }
+
+.numbers-table { background: none !important; }
+.numbers-table td, .numbers-table th { padding: 0.45rem 0.75rem !important; }
+.numbers-table td:not(:first-child),
+.numbers-table th:not(:first-child) { text-align: right !important; font-variant-numeric: tabular-nums; }
+.numbers-table .is-sub td { color: var(--text-light); border-top: 0; font-size: 0.925rem; }
+.numbers-table .is-sub td:first-child { padding-left: 2rem !important; }
+.numbers-table tr:has(+ .is-sub) td { border-bottom: 0; }
+.numbers-table .is-sub:has(+ .is-sub) td { border-bottom: 0; }
+
+.hero-tags { margin-bottom: 0.75rem; }
+
+.numbers-note a { color: var(--primary-color); }
+.numbers-note a:hover { color: var(--primary-hover); text-decoration: underline; }
+
+.numbers-note { margin-top: 1rem; text-align: center; font-size: 0.9rem; color: var(--text-light); }
+
+@media (max-width: 768px) {
+  .hero-body { padding: 1.5rem 1rem; }
+  .publication-title { font-size: 1.85rem !important; }
+  .publication-authors { font-size: 1rem !important; }
+  .stat-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
+  .stat b { font-size: 2.25rem; }
+  .numbers-table td, .numbers-table th { padding: 0.4rem 0.35rem !important; font-size: 0.85rem; }
+  .numbers-table .is-sub td { font-size: 0.8rem; }
+  .numbers-table .is-sub td:first-child { padding-left: 0.9rem !important; }
+}

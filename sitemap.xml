@@ -12,4 +12,8 @@
     <loc>https://mattiadurso.com/epo/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://mattiadurso.com/terrasky3d/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
